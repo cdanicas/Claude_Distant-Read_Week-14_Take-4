@@ -49,3 +49,56 @@ This is a "distant reading" corpus - designed for computational literary analysi
 - Character network analysis
 - Stage direction vs. dialogue ratios
 - Vocabulary and stylistic comparisons
+
+## Analysis Tools
+
+This repository includes Python and JavaScript tools for distant reading analysis:
+
+### Setup and Installation
+
+**Install Python dependencies:**
+```bash
+pip3 install -r requirements.txt
+```
+
+This installs NLTK for text processing and sentiment analysis.
+
+### Running the Analysis
+
+**Generate analysis data:**
+```bash
+python3 analyze_plays.py
+```
+
+This script:
+- Extracts metadata (title, author, translator) from all Project Gutenberg texts
+- Performs VADER sentiment analysis
+- Calculates lexical diversity (unique words / total words)
+- Extracts top 50 words (excluding NLTK English stop words)
+- Outputs results to `plays_analysis.json`
+
+**View visualizations:**
+
+Open `index.html` in a web browser. The interface provides:
+- **Overview**: Grid view of all plays with key metrics
+- **Word Clouds**: Visual representation of top 50 words per play (sentiment-colored)
+- **Comparison**: Side-by-side comparison of two plays with word clouds and Chart.js visualizations
+
+### Project Structure
+
+```
+analyze_plays.py          # Python script for text analysis (VADER, lexical diversity)
+plays_analysis.json       # Generated JSON data with all analysis results
+index.html                # Main HTML interface for visualizations
+visualization.js          # JavaScript for rendering word clouds and charts
+requirements.txt          # Python dependencies
+pg*.txt                   # Project Gutenberg dramatic texts (13 plays)
+```
+
+### Analysis Pipeline
+
+1. **Text Extraction**: Content between START/END markers (including prefaces)
+2. **Sentiment Analysis**: VADER (Valence Aware Dictionary and sEntiment Reasoner)
+3. **Lexical Analysis**: Word count, unique vocabulary, diversity ratio
+4. **Word Frequency**: Top 50 words with stop words removed
+5. **Visualization**: Interactive word clouds and comparative charts
