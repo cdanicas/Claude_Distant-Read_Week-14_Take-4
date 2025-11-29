@@ -79,7 +79,19 @@ This script:
 
 **View visualizations:**
 
-Open `index.html` in a web browser. The interface provides:
+Due to browser CORS restrictions, you must use a local web server:
+
+```bash
+# Option 1: Use the provided script
+./serve.sh
+
+# Option 2: Use Python directly
+python3 -m http.server 8000
+```
+
+Then open your browser to `http://localhost:8000` and click on `index.html`.
+
+The interface provides:
 - **Overview**: Grid view of all plays with key metrics
 - **Word Clouds**: Visual representation of top 50 words per play (sentiment-colored)
 - **Comparison**: Side-by-side comparison of two plays with word clouds and Chart.js visualizations
